@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TecnoConecta: diagnóstico claro, servicio conectado</title>
+<meta name="claude:search" content="Sitio de demostración de TecnoConecta, una plataforma mexicana que conecta a hogares y negocios con técnicos de informática. Incluye una calculadora que muestra cómo se descuenta el diagnóstico, servicios, pasos y un formulario de solicitud de ejemplo. Estilo azul marino y verde azulado. Parecido a un marketplace de servicios técnicos.">
+<style>
+:root{--bg:#f4f8fa;--surface:#fff;--ink:#0a2a43;--muted:#4b6478;--line:#d3e0e8;--navy:#0a2a43;--teal:#14a98a;--teal-ink:#06382f;--tealsoft:#dff5ef;--on-navy:#eaf4f8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#071a29;--surface:#0e2b42;--ink:#e8f2f7;--muted:#9db6c6;--line:#1f4560;--navy:#04121d;--teal:#2fd1ae;--teal-ink:#032a22;--tealsoft:#12392f;--on-navy:#eaf4f8}}
+:root[data-theme="dark"]{--bg:#071a29;--surface:#0e2b42;--ink:#e8f2f7;--muted:#9db6c6;--line:#1f4560;--navy:#04121d;--teal:#2fd1ae;--teal-ink:#032a22;--tealsoft:#12392f;--on-navy:#eaf4f8}
+html{scroll-padding-top:70px}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+h1,h2,h3{line-height:1.12;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{background:var(--navy);color:var(--on-navy);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;text-decoration:none}
+.brand b{color:var(--teal)}
+nav{display:flex;gap:22px;font-size:15px}
+nav a{text-decoration:none;opacity:.85}
+nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
+@media(max-width:700px){nav{display:none}}
+.btn{display:inline-block;border:0;border-radius:999px;background:var(--teal);color:var(--teal-ink);font:inherit;font-weight:700;padding:12px 24px;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.07)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.hero{background:var(--navy);color:var(--on-navy);padding:56px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(34px,5.4vw,56px)}
+.hero h1 span{color:var(--teal)}
+.hero p{max-width:46ch;opacity:.9;margin:18px 0 26px}
+.demo{background:var(--surface);color:var(--ink);border-radius:20px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.demo h2{font-size:20px;margin-bottom:4px}
+.demo small{color:var(--muted)}
+label{display:block;font-weight:600;font-size:15px;margin:16px 0 6px}
+select,input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choice label{margin:0;font-weight:600;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;display:flex;gap:8px;align-items:center;font-size:14.5px}
+.choice input{width:auto;accent-color:var(--teal)}
+.choice label:has(input:checked){border-color:var(--teal);background:var(--tealsoft)}
+.calc{margin-top:18px;border-top:1.5px dashed var(--line);padding-top:12px}
+.row{display:flex;justify-content:space-between;padding:6px 0;gap:12px}
+.row.off{color:var(--teal);font-weight:600}
+.row.tot{border-top:1.5px solid var(--ink);margin-top:6px;padding-top:10px;font-size:20px;font-weight:800}
+.msg{margin:12px 0 0;font-size:14.5px;color:var(--muted)}
+section{padding:68px 0}
+section h2{font-size:clamp(28px,4vw,38px);margin-bottom:10px}
+.lead{color:var(--muted);max-width:60ch;margin:0 0 34px}
+.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px}
+@media(max-width:760px){.svc{grid-template-columns:1fr}}
+.svc div{padding:18px 0;border-top:1.5px solid var(--line)}
+.svc h3{font-size:20px;margin-bottom:4px}
+.svc p{margin:0;color:var(--muted);font-size:16px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+.steps li{counter-increment:s;border-left:3px solid var(--teal);padding:2px 0 2px 16px}
+.steps li::before{content:counter(s);display:block;font-size:34px;font-weight:800;color:var(--teal);line-height:1}
+.steps h3{font-size:18px;margin:6px 0 4px}
+.steps p{margin:0;color:var(--muted);font-size:15.5px}
+.band{background:var(--tealsoft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.two ul{padding-left:20px;margin:12px 0 0}
+.two li{margin:6px 0}
+form.req{max-width:620px}
+.ok{display:none;background:var(--tealsoft);border-left:4px solid var(--teal);padding:14px 16px;border-radius:8px;margin-top:16px}
+footer{background:var(--navy);color:var(--on-navy);padding:34px 0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer p{margin:0;opacity:.8}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<a class="brand" href="#inicio" aria-label="TecnoConecta, inicio">
+<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#eaf4f8" stroke-width="3"/><circle cx="20" cy="20" r="9" fill="none" stroke="#eaf4f8" stroke-width="3"/><path d="M20 1v38M1 20h38" stroke="#eaf4f8" stroke-width="3"/><circle cx="20" cy="20" r="5" fill="#14a98a"/><path d="M20 20l8-8" stroke="#14a98a" stroke-width="3" stroke-linecap="round"/></svg>
+<span>Tecno<b>Conecta</b></span></a>
+<nav aria-label="Principal"><a href="#servicios">Servicios</a><a href="#como">Cómo funciona</a><a href="#tecnicos">Técnicos y negocios</a><a href="#solicitar">Solicitar</a></nav>
+<a class="btn" href="#solicitar">Pedir diagnóstico</a>
+</div>
+</header>
+
+<main id="inicio">
+<div class="hero"><div class="wrap">
+<div>
+<h1>Diagnóstico claro.<br><span>Servicio conectado.</span></h1>
+<p>Te conectamos con técnicos de informática verificados. Sabes cuánto cuesta el diagnóstico antes de agendar y decides con la solución explicada.</p>
+<a class="btn" href="#solicitar">Pedir diagnóstico</a>
+</div>
+<div class="demo" role="group" aria-labelledby="dt">
+<h2 id="dt">Así se cobra el diagnóstico</h2>
+<small>Prueba la regla con valores de ejemplo.</small>
+<label for="svc">¿Qué necesitas?</label>
+<select id="svc">
+<option value="250,1650">Reparar mi computadora</option>
+<option value="300,2100">Mejorar mi red Wi-Fi</option>
+<option value="350,3200">Instalar cámaras</option>
+<option value="150,800">Soporte remoto</option>
+</select>
+<label id="cl">Después del diagnóstico, yo…</label>
+<div class="choice" role="radiogroup" aria-labelledby="cl">
+<label><input type="radio" name="d" value="si" checked> Autorizo la solución</label>
+<label><input type="radio" name="d" value="no"> No continúo</label>
+</div>
+<div class="calc" aria-live="polite">
+<div class="row"><span>Diagnóstico</span><span id="rd"></span></div>
+<div class="row"><span>Solución propuesta</span><span id="rs"></span></div>
+<div class="row off" id="roff"><span>Diagnóstico descontado</span><span id="rx"></span></div>
+<div class="row tot"><span>Total a pagar</span><span id="rt"></span></div>
+</div>
+<p class="msg" id="mm"></p>
+</div>
+</div></div>
+
+<section id="servicios"><div class="wrap">
+<h2>Servicios para casa y negocio</h2>
+<p class="lead">Un solo lugar para pedir ayuda con equipos, redes y seguridad.</p>
+<div class="svc">
+<div><h3>Reparaciones</h3><p>Computadoras, laptops, impresoras y periféricos que fallan, tardan o no encienden.</p></div>
+<div><h3>Instalaciones</h3><p>Routers, puntos de acceso, cámaras, respaldos y estaciones de trabajo listas para usar.</p></div>
+<div><h3>Soporte remoto</h3><p>Ayuda por videollamada o escritorio remoto, siempre con tu permiso.</p></div>
+<div><h3>Redes y conectividad</h3><p>Wi-Fi con mejor cobertura, cableado y configuración de seguridad.</p></div>
+<div><h3>Seguridad y respaldo</h3><p>Antivirus, copias de tus archivos y protección básica de cuentas.</p></div>
+<div><h3>Consultoría y planes para negocios</h3><p>Qué comprar, cómo migrar y soporte mensual sin tener un área de TI.</p></div>
+</div></div></section>
+
+<section id="como" class="band"><div class="wrap">
+<h2>Cómo funciona</h2>
+<p class="lead">Cuatro pasos, con el precio claro desde el primero.</p>
+<ol class="steps">
+<li><h3>Cuéntanos el problema</h3><p>Describe la falla, sube fotos y elige modo remoto o presencial.</p></li>
+<li><h3>Ve el precio del diagnóstico</h3><p>Antes de agendar sabes cuánto cuesta, qué incluye y cuánto tarda.</p></li>
+<li><h3>Recibe tu cotización</h3><p>El técnico documenta la causa y te propone una solución con precio total.</p></li>
+<li><h3>Decide y da seguimiento</h3><p>Si autorizas, el diagnóstico se descuenta. Todo queda en tu ticket.</p></li>
+</ol>
+</div></section>
+
+<section id="tecnicos"><div class="wrap two">
+<div><h2>Si eres técnico</h2><p class="lead" style="margin-bottom:0">Recibe solicitudes y ordena tu trabajo.</p>
+<ul><li>Solicitudes de clientes en tu zona</li><li>Agenda, historial y evidencias</li><li>Cobros organizados y reputación digital</li></ul></div>
+<div><h2>Si tienes un negocio</h2><p class="lead" style="margin-bottom:0">Soporte sin un departamento completo.</p>
+<ul><li>Mantenimiento preventivo y correctivo</li><li>Cámaras, redes y puntos de venta</li><li>Planes mensuales con atención prioritaria</li></ul></div>
+</div></section>
+
+<section id="solicitar" class="band"><div class="wrap">
+<h2>Pide tu diagnóstico</h2>
+<p class="lead">Formulario de demostración: no se envía ni se guarda ningún dato.</p>
+<form class="req" id="f">
+<label for="n">Nombre</label><input id="n" required autocomplete="name">
+<label for="s">Servicio</label>
+<select id="s"><option>Reparación</option><option>Instalación</option><option>Soporte remoto</option><option>Redes y Wi-Fi</option><option>Seguridad y respaldo</option><option>Consultoría o plan para negocio</option></select>
+<label for="p">Cuéntanos qué pasa</label><textarea id="p" rows="3" required></textarea>
+<p style="margin:18px 0 0"><button class="btn" type="submit">Pedir diagnóstico</button></p>
+<div class="ok" id="ok" role="status"></div>
+</form>
+</div></section>
+</main>
+
+<footer><div class="wrap"><p><strong>TecnoConecta</strong> · @tecnoconectamx</p><p>Sitio de demostración. Los precios son ejemplos.</p></div></footer>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var fmt=function(n){return "$"+n.toLocaleString("es-MX")+" MXN"};
+function calc(){
+var v=$("svc").value.split(","),d=+v[0],s=+v[1];
+var ok=document.querySelector('input[name="d"]:checked').value==="si";
+$("rd").textContent=fmt(d);$("rs").textContent=fmt(s);
+$("roff").style.display=ok?"flex":"none";
+$("rx").textContent="−"+fmt(d);
+$("rt").textContent=fmt(ok?s-d:d);
+$("mm").textContent=ok?"Autorizaste la solución: el diagnóstico se descuenta del total.":"Decidiste no continuar: solo pagas el diagnóstico, que cubre la revisión y el reporte.";
+}
+$("svc").addEventListener("change",calc);
+document.querySelectorAll('input[name="d"]').forEach(function(r){r.addEventListener("change",calc)});
+calc();
+$("f").addEventListener("submit",function(e){
+e.preventDefault();
+var o=$("ok");
+o.style.display="block";
+o.textContent="Gracias, "+$("n").value+". Así se vería tu confirmación: te mostraríamos el precio del diagnóstico antes de agendar. Esta es una demostración y no se guardó nada.";
+});
+})();
+</script>
+</body>
+</html>
